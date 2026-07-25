@@ -1,76 +1,71 @@
-# ⚡ Energy Consumption Dashboard
+# ⚡ Energy Consumption & Utility Analytics Dashboard
 
-An end-to-end data analytics project leveraging BigQuery for data warehousing and Power BI for interactive dashboarding to monitor energy consumption patterns, peak usage periods, and cost dynamics.
+An end-to-end cloud data engineering and analytics project built to ingest, store, transform, and visualize large-scale energy consumption data across residential and commercial sectors.
 
 ---
 
 ## 📌 Project Overview
 
-Optimizing energy usage requires turning raw, high-frequency utility and smart-meter datasets into clear operational insights. 
+Monitoring energy consumption, load distribution, and demand spikes is critical for utility providers and enterprise managers seeking cost optimization and sustainability. 
 
-This project simulates an enterprise-grade energy analytics pipeline:
-1. **Data Ingestion & Warehousing:** Storing and querying large-scale energy consumption data in **Google BigQuery**.
-2. **Analytical SQL Queries:** Aggregating load profiles, calculating peak-to-off-peak ratios, and analyzing hourly/seasonal variations.
-3. **Interactive Power BI Dashboard:** Visualizing energy metrics, tracking peak loads, and estimating costs with dynamic DAX calculations.
-4. **Actionable Recommendations:** Identifying efficiency bottlenecks to guide grid management and energy conservation strategies.
+This project demonstrates a complete modern cloud analytics pipeline:
+1. **Cloud Data Ingestion (AWS S3):** Storing raw utility and meter transaction datasets securely in cloud storage.
+2. **Data Warehousing (Snowflake):** Setting up external stages, loading raw data into Snowflake, creating relational tables, and executing analytical SQL queries.
+3. **BI Integration & Visualization (Power BI):** Directing Snowflake data into Power BI via DirectQuery/Import modes to build interactive KPI metrics and time-series trends.
 
 ---
 
-## 🛠️ Tools & Tech Stack
+## 🛠️ Tech Stack & Architecture
 
-| Layer | Technology Used | Purpose |
+| Layer | Technology | Purpose |
 | :--- | :--- | :--- |
-| **Data Warehouse** | Google BigQuery | Scalable data storage, SQL transformations, and aggregation |
-| **Data Integration** | BigQuery Power BI Connector | Direct connection / Import mode for seamless data synchronization |
-| **Data Visualization** | Power BI | Interactive dashboard design, DAX metrics, dynamic time-intelligence |
-| **Documentation** | Markdown, SQL Scripts | Project documentation and query repository |
+| **Cloud Storage** | **AWS S3** | Storing raw energy transaction logs and meter data |
+| **Data Warehouse** | **Snowflake** | Cloud data warehousing, data staging, and SQL aggregation |
+| **Business Intelligence**| **Power BI** | Connecting to Snowflake, DAX measures, and visual dashboards |
+| **Data Querying** | **SQL** | Schema creation, stage integration, and analytical queries |
 
 ---
 
-## 📂 Repository Structure
+## 🏗️ Architecture & Data Pipeline
 
 ```text
+  ┌─────────────────┐       ┌─────────────────┐       ┌─────────────────┐
+  │   Raw Data      │       │ Cloud Storage   │       │ Data Warehouse  │
+  │ (Energy Meters) │ ───►  │    AWS S3       │ ───►  │    Snowflake    │
+  └─────────────────┘       └─────────────────┘       └─────────────────┘
+                                                               │
+                                                               ▼
+                                                      ┌─────────────────┐
+                                                      │  BI Visualization│
+                                                      │    Power BI     │
+                                                      └─────────────────┘
+
+📁 Repository Structure
 Energy_Consumption_Dashboard/
 │
-├── dataset/
-│   └── energy_consumption_sample.csv   # Raw / Sample energy dataset
+├── data/
+│   └── raw_energy_data.csv          # Sample dataset schema
 ├── sql/
-│   └── bigquery_analytics_queries.sql  # SQL scripts for BigQuery transformations
+│   ├── snowflake_setup.sql          # Database, schema, stage & integration scripts
+│   └── analytical_queries.sql       # Utility metrics and aggregated query logic
 ├── dashboard/
-│   └── energy_consumption_dashboard.pbix # Power BI report file
+│   └── energy_consumption.pbix      # Power BI Dashboard file
 ├── assets/
-│   └── dashboard_preview.png           # Visual preview of the dashboard
-└── README.md                           # Project documentation
+│   └── dashboard_preview.png        # Screenshots of the interactive report
+└── README.md                        # Documentation
 
 📊 Key Business Questions Answered
-This analysis provides targeted answers to high-priority utility and consumption questions:
+1.) Peak Demand Identification: What are the peak consumption hours across different building types?
 
-1.) What are the peak hours and days of maximum energy demand across different sectors?
+2.) Cost & Tariff Breakdown: How does energy expenditure vary during off-peak vs. peak pricing hours?
 
-2.) How does energy consumption correlate with temperature and seasonal variations?
+3.) Grid Load Distribution: Which regions or consumer segments consume the highest percentage of grid power?
 
-3.) What is the ratio between base load and peak load consumption?
+4.) Anomalies & Spikes: How often do unexpected consumption spikes occur above defined baseline thresholds?
 
-4.) Which customer types or facility zones are responsible for the highest energy spend?
+📈 Dashboard Highlights & Features
+1.) Executive Overview: Real-time metrics for total kilowatt-hours ($\text{kWh}$), total utility costs, and baseline usage comparisons.
 
-5.) How effectively can load-shifting strategies reduce total energy costs during peak hours?
+2.) Hourly & Daily Usage Trends: Time-series charts visualizing consumption patterns across peak and off-peak hours.
 
-📈 Dashboard Preview & Highlights
-The interactive dashboard delivers clear key performance indicators (KPIs) and flexible cross-filtering:
-
-1.) Executive KPIs: Total Consumption (kWh), Average Hourly Load, Total Cost ($), and Peak Demand Rating.
-
-2.) Hourly & Daily Usage Profiles: Heatmaps and trend lines detailing load distribution across 24-hour cycles.
-
-3.) Cost & Category Analysis: Comparison of commercial, residential, and industrial consumption rates.
-
-4.) Interactive Slicers: Filter dynamically by Date Range, Facility Zone, Demand Period (Peak/Off-Peak), and Weather Conditions.
-
-(Insert image link/preview below)
-
-💡 Key Energy Insights
-1.) Peak Consumption Window: Demand spikes consistently between 2:00 PM and 8:00 PM, driven by HVAC system loads during hotter summer months.
-
-2.) Base Load Efficiency: Base load (overnight usage) remains disproportionately high across commercial sectors, indicating potential overnight energy waste.
-
-3.) Cost Savings Opportunity: Shifting 15% of non-critical operations from Peak to Off-Peak hours can result in an estimated 12–18% reduction in overall utility costs.
+3.) Geographic & Sector Segmentation: Slicers allowing dynamic filtering by customer type (Residential, Commercial, Industrial) and geographical zones.
