@@ -1,51 +1,78 @@
-Project Overview
-This project demonstrates an end-to-end cloud-based Business Intelligence pipeline for analyzing renewable energy consumption data using AWS S3, Snowflake, and Tableau Desktop. The dataset was initially uploaded to Amazon S3, then loaded into Snowflake for cloud data warehousing and processing. SQL scripts were used to create tables, load, and prepare the data before connecting Snowflake to Tableau Desktop to build interactive dashboards.
-The dashboards provide insights into renewable energy consumption across different countries, regions, and energy sources, enabling users to identify trends, compare performance, and explore data through interactive visualizations.
-Project Workflow
-1. Data Upload to AWS S3
-Uploaded the renewable energy dataset to an Amazon S3 bucket.
-Used S3 as the cloud storage source for Snowflake.
-2. Data Loading in Snowflake
-Connected Snowflake to the AWS S3 bucket.
-Created the required database, schema, and tables using SQL scripts.
-Loaded the dataset into Snowflake using SQL commands.
-3. Data Preparation
-Executed SQL queries to structure and prepare the data for reporting.
-Organized the dataset for efficient querying and visualization.
-4. Data Visualization
-Connected Tableau Desktop directly to Snowflake.
-Developed interactive dashboards to analyze renewable energy consumption across multiple dimensions.
-Project Objectives
-Build a complete cloud-based data analytics pipeline.
-Demonstrate integration between AWS S3, Snowflake, and Tableau.
-Analyze renewable energy usage across countries and regions.
-Compare different renewable energy sources.
-Create interactive dashboards for data-driven decision-making.
-Dataset
-Source: Renewable Energy Usage Dataset (CSV)
-The dataset contains renewable energy consumption information, including:
-Country
-Region
-Energy Source
-Energy Consumption (KWH)
-Carbon Savings Units (CSU)
-Other energy-related metrics
-Dashboard Features
-🌍 Country-wise Energy Consumption Analysis
-🗺️ Region-wise Energy Usage Comparison
-⚡ Energy Source Distribution (Solar, Wind, Hydro, Biomass, Geothermal)
-📊 KPI Summary Cards
-🎛️ Interactive Filters for Country, Region, and Energy Source
-📈 Comparative Visualizations and Trend Analysis
-Tools & Technologies
-Amazon S3 – Cloud Storage
-Snowflake – Cloud Data Warehouse
-SQL – Data Loading and Transformation
-Tableau Desktop – Data Visualization & Dashboard Development
-CSV Dataset – Source Data
-Key Insights
-Compares renewable energy consumption across countries and regions.
-Highlights the contribution of different renewable energy sources.
-Enables interactive exploration using Tableau filters.
-Demonstrates seamless integration between cloud storage, cloud data warehousing, and business intelligence tools.
-Showcases an end-to-end cloud analytics workflow suitable for enterprise-scale data analysis.
+# 🛍️ Customer Shopping Behavior Analysis Dashboard
+
+An end-to-end data analytics project analyzing retail transaction data to discover purchasing trends, customer demographic insights, discount efficiency, and sales performance. 
+
+---
+
+## 📌 Project Overview
+
+Retail businesses collect vast amounts of consumer data, but converting raw transactions into strategic decisions can be challenging. 
+
+This project simulates a complete end-to-end data analytics pipeline:
+1. **Data Cleaning & Preprocessing:** Handling missing values, standardizing columns, and engineering new metrics using Python.
+2. **Exploratory SQL Queries:** Extracting transactional insights, RFM metrics, and performance indicators using SQL queries.
+3. **Interactive BI Dashboard:** Visualizing business KPIs, revenue distribution, and customer demographics using Power BI / Tableau.
+4. **Actionable Insights:** Translating analytics into marketing, inventory, and retention strategies.
+
+---
+
+## 🛠️ Tools & Tech Stack
+
+| Layer | Technology Used | Purpose |
+| :--- | :--- | :--- |
+| **Data Cleaning** | Python (`Pandas`, `NumPy`) | Data preprocessing, handling missing values, feature engineering |
+| **Database & Queries** | MySQL / PostgreSQL | Executing structured business queries and data aggregation |
+| **Visualization** | Power BI / Tableau | Interactive dashboard design, DAX measures, visual storytelling |
+| **Documentation** | Markdown, Jupyter Notebook | Documenting workflow and insights |
+
+---
+
+## 📂 Repository Structure
+
+```text
+Customer-Shopping-Behavior-Analysis-Dashboard/
+│
+├── dataset/
+│   └── customer_shopping_behavior.csv     # Raw & processed data files
+├── notebooks/
+│   └── data_cleaning_and_eda.ipynb        # Data preparation notebook
+├── sql/
+│   └── business_analysis_queries.sql      # Analytical SQL queries
+├── dashboard/
+│   └── customer_behavior_dashboard.pbix   # BI Dashboard file
+├── assets/
+│   └── dashboard_preview.png              # Visual screenshots
+└── README.md                              # Project documentation
+
+📊 Key Business Questions Answered
+This analysis directly answers high-value business questions:
+
+1.) Which customer demographic (age, gender) contributes most to revenue?
+
+2.) How significantly do discounts and promo codes affect the total purchase amount?
+
+3.) Do subscription-based customers spend more per order than non-subscribers?
+
+4.) Which product categories drive sales volume versus total revenue?
+
+5.) How do shipping types (Express, Standard, Free) impact order size?
+
+📈 Dashboard Preview & Highlights
+The interactive dashboard provides key performance indicators (KPIs) and dynamic slicers:
+
+1.) Executive KPIs: Total Revenue, Average Order Value (AOV), Total Customers, and Average Review Rating.
+
+2.) Customer Demographics: Revenue distribution across Gender and Age Groups.
+
+3.) Sales & Categories: Category-wise revenue performance vs. unit sales.
+
+4.) Behavioral Slicers: Dynamic filtering by Subscription Status, Shipping Type, and Category.
+
+(Insert image link/preview below)
+
+💡 Key Business Insights
+1.) Demographics: Young Adults and Adults account for the largest proportion of revenue overall.
+
+2.) Promotions: Customers using discounts still maintain high purchase values, confirming that discounts encourage volume without severely reducing basket size.
+
+3.)Subscribers: While subscribers represent a smaller subset of total users, they show higher repeat purchase frequencies.
